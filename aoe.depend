@@ -1,0 +1,8 @@
+# depslib dependency file v1.0
+1795827984 source:d:\tp\aoe\main.cpp
+	"aoe.h"
+
+1795827885 d:\tp\aoe\aoe.h
+	<iostream>
+	<string>
+
