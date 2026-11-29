@@ -28,9 +28,7 @@ void dequeue(Queue &Q, adrUnit &p) {
     Q.count--;
 }
 
-// =========================================================
 // PRIMITIF SLL UNIT SELESAI
-// =========================================================
 void insertLastUnit(adrUnit &first, adrUnit p) {
     if (first == NULL) first = p;
     else {
@@ -167,19 +165,28 @@ void cancelSlot(ListBuilding L, Resource &res, int idBuilding, int slot) {
     delete target;
 }
 
-// Cari unit (antrean + selesai) di seluruh building berdasarkan nama
+// Ubah huruf besar menjadi kecil tanpa fungsi pustaka (agar pencarian tidak peka huruf besar/kecil)
+string keHurufKecil(string s) {
+    for (int i = 0; i < (int)s.length(); i++) {
+        if (s[i] >= 'A' && s[i] <= 'Z') s[i] = s[i] + ('a' - 'A');
+    }
+    return s;
+}
+
+// Cari unit (antrean + selesai) di seluruh building berdasarkan nama (tidak peka huruf besar/kecil)
 void searchUnit(ListBuilding L, string nama) {
     bool ketemu = false;
+    string kunci = keHurufKecil(nama);
     for (adrBuilding b = L.first; b != NULL; b = b->next) {
         int slot = 1;
         for (adrUnit u = b->antrean.head; u != NULL; u = u->next, slot++)
-            if (u->info.namaUnit == nama) {
-                cout << nama << " #" << u->info.idUnit << " di antrean " << b->info.namaBuilding << " slot " << slot << ".\n";
+            if (keHurufKecil(u->info.namaUnit) == kunci) {
+                cout << u->info.namaUnit << " #" << u->info.idUnit << " di antrean " << b->info.namaBuilding << " slot " << slot << ".\n";
                 ketemu = true;
             }
         for (adrUnit u = b->unitFirst; u != NULL; u = u->next)
-            if (u->info.namaUnit == nama) {
-                cout << nama << " #" << u->info.idUnit << " sudah selesai di " << b->info.namaBuilding << ".\n";
+            if (keHurufKecil(u->info.namaUnit) == kunci) {
+                cout << u->info.namaUnit << " #" << u->info.idUnit << " sudah selesai di " << b->info.namaBuilding << ".\n";
                 ketemu = true;
             }
     }
